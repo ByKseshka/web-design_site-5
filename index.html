@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Лепесток — брендбук</title>
+  <link rel="stylesheet" href="./common.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="header"><div class="container header-inner">
+    <a class="brand" href="#home" data-name>Лепесток</a>
+    <nav aria-label="Разделы брендбука">
+      <a href="#home">Главная</a><a href="#brief">Бриф</a><a href="#color">Цвет</a>
+      <a href="#typography">Типографика</a><a href="#layouts">Макеты</a>
+    </nav>
+  </div></header>
+  <main class="container" id="main">
+    <section id="home" class="hero">
+      <div class="home-copy">
+        <p class="eyebrow">Интерактивный брендбук</p>
+        <p class="home-name" data-name>Лепесток</p>
+        <h1 id="hero-slogan">Дарите чувства, которые расцветают</h1>
+        <p>Цифровые цветы и виртуальные открытки.</p>
+        <a class="button" href="#brief">Настроить бренд</a>
+      </div>
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+          <path d="M120 105 Q95 170 120 224" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M110 174 Q45 170 45 132 Q92 132 110 174 M113 194 Q177 187 184 147 Q140 148 113 194" fill="var(--accent)"/>
+          <g fill="var(--decorative)">
+            <ellipse cx="120" cy="53" rx="25" ry="40"/>
+            <ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(60 120 90)"/>
+            <ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(120 120 90)"/>
+            <ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(180 120 90)"/>
+            <ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(240 120 90)"/>
+            <ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(300 120 90)"/>
+          </g><circle cx="120" cy="90" r="24" fill="var(--accent)"/>
+        </svg>
+      </div>
+      <dl class="home-facts">
+        <div><dt>Аудитория</dt><dd data-brief="audience"></dd></div>
+        <div><dt>Цель</dt><dd data-brief="goal"></dd></div>
+        <div><dt>Характер</dt><dd data-brief="character"></dd></div>
+      </dl>
+    </section>
+    <section id="brief">
+      <h2>01. Бриф</h2>
+      <p>Настройте основные сведения о бренде. Название и слоган обязательны.</p>
+      <div class="panel fields">
+        <div><label for="brand-name">Название</label><input id="brand-name" data-field="name" required aria-describedby="name-hint"><small class="brief-hint" id="name-hint" aria-live="polite" hidden>Введите название бренда.</small></div>
+        <div><label for="brand-slogan">Слоган</label><input id="brand-slogan" data-field="slogan" required aria-describedby="slogan-hint"><small class="brief-hint" id="slogan-hint" aria-live="polite" hidden>Введите слоган бренда.</small></div>
+        <label>Аудитория<textarea data-field="audience"></textarea></label>
+        <label>Цель<textarea data-field="goal"></textarea></label>
+        <label>Характер<textarea data-field="character"></textarea></label>
+        <div><a class="button" href="#color" id="brief-next">Перейти к настройкам цвета</a></div>
+      </div>
+    </section>
+    <section id="color">
+      <h2>02. Цвет</h2>
+      <div class="panel">
+        <fieldset class="palette-picker">
+          <legend>Выберите палитру</legend>
+          <div id="palette-options" class="palette-options"></div>
+        </fieldset>
+        <p id="palette-current" role="status"></p>
+        <div id="swatches" class="swatches"></div>
+        <div class="color-example">
+          <p class="eyebrow">Пример применения</p>
+          <h3 data-name>Лепесток</h3>
+          <p data-slogan></p>
+          <span class="color-example-button">Создать букет</span>
+          <small>Образец кнопки (без действия)</small>
+        </div>
+        <p id="palette-contrast"></p>
+      </div>
+    </section>
+    <section id="typography">
+      <h2>03. Типографика</h2>
+      <p>Настройте характер текста для фирменных материалов.</p>
+      <div class="panel fields">
+        <div class="type-fonts" id="font-cards"></div>
+        <label for="type-text">Текст примера<textarea id="type-text" data-field="previewText" rows="3" placeholder="Введите свой текст"></textarea></label>
+        <label for="font-select">Шрифт<select data-field="fontId" id="font-select"></select></label>
+        <label for="type-size"><span>Размер шрифта: <output id="type-size-value" for="type-size">32 px</output></span><input id="type-size" type="range" min="12" max="80" step="1" data-field="fontSize"></label>
+        <label for="type-weight">Насыщенность<select id="type-weight" data-field="fontWeight"><option value="300">300 — Light</option><option value="400">400 — Regular</option><option value="500">500 — Medium</option><option value="600">600 — SemiBold</option><option value="700">700 — Bold</option></select></label>
+        <div class="type-result">
+          <h3>Предварительный просмотр</h3>
+          <p id="type-meta"></p>
+          <p id="type-preview" class="preview"></p>
+        </div>
+        <div class="type-actions"><button id="type-reset" type="button">Сбросить типографику</button><a class="button" href="#layouts">Перейти к макетам</a></div>
+      </div>
+    </section>
+    <section id="layouts">
+      <h2>04. Применение и итог</h2>
+      <div class="panel fields final-controls">
+        <label for="layout-select">Композиция обоих макетов<select data-field="layoutId" id="layout-select"></select></label>
+        <p>Оба формата остаются видимыми при любом выборе. При длинном тексте макеты увеличиваются по высоте.</p>
+        <button id="print-brandbook" type="button">Печать / Сохранить PDF</button>
+      </div>
+      <div id="final-book">
+        <h2>Итоговый брендбук — <span data-name></span></h2>
+        <div class="final-summary">
+          <article><h3>Бриф</h3><dl>
+            <dt>Название</dt><dd data-name></dd><dt>Слоган</dt><dd data-slogan></dd>
+            <dt>Аудитория</dt><dd data-brief="audience"></dd><dt>Цель</dt><dd data-brief="goal"></dd><dt>Характер</dt><dd data-brief="character"></dd>
+          </dl></article>
+          <article><h3>Фирменный стиль</h3><p id="final-palette"></p><div id="final-swatches"></div><p id="final-type"></p><p id="final-composition"></p></article>
+        </div>
+        <h3>Учебные макеты</h3>
+        <div id="layout-preview" class="final-mocks">
+          <figure class="mock-figure"><figcaption>Постер · 3:4</figcaption>
+            <div class="mock mock-poster"><div class="mock-brand" data-name></div><svg class="mock-art" viewBox="0 0 240 240" aria-hidden="true"><path d="M120 105 Q95 170 120 224" fill="none" stroke="var(--secondary)" stroke-width="6"/><path d="M110 174 Q45 170 45 132 Q92 132 110 174 M113 194 Q177 187 184 147 Q140 148 113 194" fill="var(--secondary)"/><g fill="var(--decorative)"><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(0 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(60 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(120 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(180 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(240 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(300 120 90)"/></g><circle cx="120" cy="90" r="24" fill="var(--background)" stroke="var(--accent)" stroke-width="3"/></svg><div class="mock-copy"><p class="mock-slogan" data-slogan></p><p class="mock-text"></p></div><small class="mock-meta"></small></div>
+          </figure>
+          <figure class="mock-figure"><figcaption>Карточка соцсетей · 1:1</figcaption>
+            <div class="mock mock-social"><div class="mock-brand" data-name></div><svg class="mock-art" viewBox="0 0 240 240" aria-hidden="true"><path d="M120 105 Q95 170 120 224" fill="none" stroke="var(--secondary)" stroke-width="6"/><path d="M110 174 Q45 170 45 132 Q92 132 110 174 M113 194 Q177 187 184 147 Q140 148 113 194" fill="var(--secondary)"/><g fill="var(--decorative)"><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(0 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(60 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(120 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(180 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(240 120 90)"/><ellipse cx="120" cy="53" rx="25" ry="40" transform="rotate(300 120 90)"/></g><circle cx="120" cy="90" r="24" fill="var(--background)" stroke="var(--accent)" stroke-width="3"/></svg><div class="mock-copy"><p class="mock-slogan" data-slogan></p><p class="mock-text"></p></div><small class="mock-meta"></small></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer">
+    <p id="storage-status" role="status" aria-live="polite"></p>
+    <button id="reset" type="button">Сбросить черновик</button>
+  </footer>
+  <script type="module">
+    import { palettes, fonts, layouts, defaults, getState, getStorageStatus, updateState, resetState, subscribe } from './state.js';
+    const $ = selector => document.querySelector(selector);
+    const fields = [...document.querySelectorAll('[data-field]')];
+    function fillSelect(selector, items) {
+      for (const [id, item] of Object.entries(items)) {
+        $(selector).add(new Option(typeof item === 'string' ? item : item.title, id));
+      }
+    }
+    const paletteOptions = $('#palette-options');
+    for (const [id, palette] of Object.entries(palettes)) {
+      const label = document.createElement('label');
+      label.className = 'palette-option';
+      const radio = document.createElement('input');
+      radio.type = 'radio'; radio.name = 'palette'; radio.value = id;
+      const title = document.createElement('span');
+      title.textContent = palette.title;
+      const strip = document.createElement('span');
+      strip.className = 'palette-strip'; strip.setAttribute('aria-hidden', 'true');
+      for (const key of ['background','text','accent','secondary','decorative']) {
+        const sample = document.createElement('span');
+        sample.style.backgroundColor = palette[key]; strip.append(sample);
+      }
+      const mark = document.createElement('span');
+      mark.className = 'palette-mark'; mark.setAttribute('aria-hidden', 'true');
+      label.append(radio, title, strip, mark); paletteOptions.append(label);
+      radio.addEventListener('change', () => {
+        if (radio.checked) updateState({ paletteId: id });
+      });
+    }
+    function luminance(hex) {
+      const rgb = hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255)
+        .map(x => x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
+      return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+    }
+    function contrast(a, b) {
+      const x = luminance(a), y = luminance(b);
+      return (Math.max(x,y) + 0.05) / (Math.min(x,y) + 0.05);
+    }
+    fillSelect('#font-select', fonts);
+    for (const [id, font] of Object.entries(fonts)) {
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'font-card'; button.dataset.font = id;
+      const sample = document.createElement('span'); sample.textContent = 'Аа'; sample.style.fontFamily = font.family; sample.setAttribute('aria-hidden','true');
+      const title = document.createElement('strong'); title.textContent = font.title;
+      const description = document.createElement('small'); description.textContent = font.description;
+      button.append(sample,title,description); button.addEventListener('click', () => updateState({fontId:id}));
+      $('#font-cards').append(button);
+    }
+    fillSelect('#layout-select', layouts);
+    function render(state, status) {
+      const palette = palettes[state.paletteId];
+      for (const key of ['background','text','accent','secondary','decorative']) {
+        document.documentElement.style.setProperty(`--${key}`, palette[key]);
+      }
+      for (const option of $('#type-weight').options) option.disabled = Number(option.value) < fonts[state.fontId].minWeight;
+      document.querySelectorAll('.font-card').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.font === state.fontId)));
+      for (const field of fields) {
+        if (field.value !== String(state[field.dataset.field])) field.value = state[field.dataset.field];
+      }
+      document.querySelectorAll('[data-name]').forEach(el => el.textContent = state.name.trim() || 'Название бренда');
+      $('#hero-slogan').textContent = state.slogan.trim() || 'Введите слоган';
+      document.querySelectorAll('[data-slogan]').forEach(el => el.textContent = state.slogan.trim() || 'Слоган не указан');
+      document.querySelectorAll('[data-brief]').forEach(el => el.textContent = state[el.dataset.brief] || 'Не указано');
+      document.querySelectorAll('#brief input[required]').forEach(validateBrief);
+      document.title = `${state.name.trim() || 'Бренд'} — брендбук`;
+      for (const radio of paletteOptions.querySelectorAll('input')) {
+        radio.checked = radio.value === state.paletteId;
+        radio.closest('label').querySelector('.palette-mark').textContent = radio.checked ? 'Выбрано' : 'Выбрать';
+      }
+      $('#palette-current').textContent = `Текущая палитра: ${palette.title}`;
+      const textRatio = contrast(palette.text, palette.background);
+      const buttonRatio = contrast(palette.background, palette.accent);
+      $('#palette-contrast').textContent = `Контраст текста: ${textRatio.toFixed(2)}:1; кнопки: ${buttonRatio.toFixed(2)}:1. ${Math.min(textRatio, buttonRatio) >= 4.5 ? 'Оба сочетания соответствуют WCAG AA для обычного текста.' : 'Требуется увеличить контраст.'}`;
+      const swatches = $('#swatches');
+      swatches.replaceChildren();
+      for (const [key, label] of Object.entries({background:'Фон',text:'Текст',accent:'Акцент',secondary:'Дополнительный',decorative:'Декоративный'})) {
+        const item = document.createElement('div');
+        const sample = document.createElement('div');
+        sample.className = 'swatch'; sample.style.backgroundColor = palette[key];
+        const caption = document.createElement('small'); caption.textContent = `${label} ${palette[key]}`;
+        item.append(sample, caption); swatches.append(item);
+      }
+      for (const el of [$('#type-preview'), ...document.querySelectorAll('.mock-text')]) {
+        el.textContent = state.previewText;
+        el.style.fontFamily = fonts[state.fontId].family;
+        el.style.fontSize = `${state.fontSize}px`;
+        el.style.fontWeight = state.fontWeight;
+      }
+      $('#type-size-value').textContent = `${state.fontSize} px`;
+      $('#type-meta').textContent = `${fonts[state.fontId].title} / ${state.fontSize} px / ${state.fontWeight}`;
+      $('#layout-preview').dataset.layout = state.layoutId;
+      $('#final-palette').textContent = `Палитра: ${palette.title}`;
+      $('#final-type').textContent = `Шрифт: ${fonts[state.fontId].title} · ${state.fontSize} px · ${state.fontWeight}`;
+      $('#final-composition').textContent = `Композиция: ${layouts[state.layoutId]}`;
+      $('#final-swatches').replaceChildren(...Object.entries({background:'Фон',text:'Текст',accent:'Акцент',secondary:'Дополнительный',decorative:'Декоративный'}).map(([key,label]) => {
+        const item = document.createElement('div');
+        const chip = document.createElement('span'); chip.style.backgroundColor = palette[key]; chip.setAttribute('aria-hidden','true');
+        item.append(chip, `${label}: ${palette[key]}`); return item;
+      }));
+      document.querySelectorAll('.mock').forEach(el => {
+        el.style.setProperty('--mock-size', `${state.fontSize}px`);
+        el.style.fontFamily = fonts[state.fontId].family;
+        el.style.fontWeight = state.fontWeight;
+        el.querySelector('.mock-meta').textContent = `${palette.title} · ${fonts[state.fontId].title}`;
+      });
+      $('#storage-status').textContent = status.ok ? (status.message || 'Автосохранение включено. Черновик хранится в этом браузере.') : status.message;
+    }
+    function validateBrief(field) {
+      const valid = Boolean(field.value.trim());
+      field.setCustomValidity(valid ? '' : 'Заполните обязательное поле.');
+      field.setAttribute('aria-invalid', String(!valid));
+      document.getElementById(field.getAttribute('aria-describedby')).hidden = valid;
+      return valid;
+    }
+    const briefFields = [...document.querySelectorAll('#brief [data-field]')];
+    for (const field of briefFields) {
+      field.addEventListener('input', () => {
+        updateState({ [field.dataset.field]: field.value });
+      });
+    }
+    $('#brief-next').addEventListener('click', event => {
+      const invalid = briefFields.filter(field => field.required).find(field => !validateBrief(field));
+      if (invalid) { event.preventDefault(); invalid.focus(); }
+    });
+    for (const field of fields) {
+      if (briefFields.includes(field)) continue;
+      const eventName = field.closest('#typography') ? 'input' : 'change';
+      field.addEventListener(eventName, () => {
+        const key = field.dataset.field;
+        if (!field.reportValidity()) return;
+        const value = ['fontSize','fontWeight'].includes(key) ? Number(field.value) : field.value;
+        updateState({ [key]: value });
+      });
+    }
+    $('#type-reset').addEventListener('click', () => {
+      const { fontId, fontSize, fontWeight, previewText } = defaults;
+      updateState({ fontId, fontSize, fontWeight, previewText });
+    });
+    $('#reset').addEventListener('click', () => {
+      if (confirm('Вернуть демоданные и удалить сохранённый черновик?')) resetState();
+    });
+    $('#print-brandbook').addEventListener('click', async () => {
+      if (document.fonts) await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 2500))]);
+      window.print();
+    });
+    subscribe(render);
+    render(getState(), getStorageStatus());
+  </script>
+</body>
+</html>
